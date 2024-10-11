@@ -54,7 +54,7 @@ class PhpstanAnalyzeCommands extends PhpstanAnalyzeCommandsBase {
     return [
       'marvin.lint.phpcs' => [
         'weight' => -200,
-        'task' => $this->cmdMarvinLintPhpstanExecute($input->getArgument('packages')),
+        'task' => $this->cmdMarvinLintPhpstanExecute($input->getArgument('packageNames')),
       ],
     ];
   }
@@ -81,14 +81,14 @@ class PhpstanAnalyzeCommands extends PhpstanAnalyzeCommandsBase {
     ],
   )]
   public function cmdMarvinLintPhpstanExecute(array $packageNames): CollectionBuilder {
-    $packageNames = array_intersect_key(
+    $packages = array_intersect_key(
       $this->getManagedDrupalExtensions(),
-      $packageNames,
+      array_flip($packageNames),
     );
 
     $cb = $this->collectionBuilder();
 
-    foreach ($packageNames as $package) {
+    foreach ($packages as $package) {
       $cb->addTask($this->getTaskLintPhpstanAnalyzeExtension($package['path']));
     }
 
