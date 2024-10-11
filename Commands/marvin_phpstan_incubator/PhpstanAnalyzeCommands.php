@@ -81,14 +81,14 @@ class PhpstanAnalyzeCommands extends PhpstanAnalyzeCommandsBase {
     ],
   )]
   public function cmdMarvinLintPhpstanExecute(array $packageNames): CollectionBuilder {
-    $packageNames = array_intersect_key(
+    $packages = array_intersect_key(
       $this->getManagedDrupalExtensions(),
-      $packageNames,
+      array_flip($packageNames),
     );
 
     $cb = $this->collectionBuilder();
 
-    foreach ($packageNames as $package) {
+    foreach ($packages as $package) {
       $cb->addTask($this->getTaskLintPhpstanAnalyzeExtension($package['path']));
     }
 

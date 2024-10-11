@@ -18,12 +18,12 @@
         "sort-packages": true
     },
     "require": {
-        "php": ">=8.2",
-        "consolidation/robo": "^4.0",
-        "drupal/marvin": "3.x-dev",
-        "drupal/marvin_incubator": "3.x-dev",
-        "drupal/marvin_phpstan": "2.x-dev",
-        "sweetchuck/robo-phpstan": "2.x-dev"
+        "php": ">=8.3",
+        "consolidation/robo": "^5.0",
+        "drupal/marvin": "4.x-dev",
+        "drupal/marvin_incubator": "4.x-dev",
+        "drupal/marvin_phpstan": "3.x-dev",
+        "sweetchuck/robo-phpstan": "3.x-dev"
     },
     "require-dev": {
         "behat/mink-goutte-driver": "^1.2",
